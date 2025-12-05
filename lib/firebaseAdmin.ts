@@ -4,18 +4,25 @@ if (!admin.apps.length) {
     // Database URL preference
     const dbUrl = process.env.FB_DB_URL ?? process.env.FIREBASE_DATABASE_URL
 
-    // 1) Try a full service account JSON provided as an env var.
-    const svcJson = process.env.FIREBASE_SERVICE_ACCOUNT || process.env.FB_SA_JSON
-    if (svcJson) {
+    // 1) Try a full service account JSON provided as an env var (raw JSON or base64).
+    const svcJsonRaw = process.env.FIREBASE_SERVICE_ACCOUNT || process.env.FB_SA_JSON || process.env.SERVICE_ACCOUNT_JSON
+    const svcJsonB64 = process.env.FIREBASE_SERVICE_ACCOUNT_B64 || process.env.SERVICE_ACCOUNT_BASE64 || process.env.FB_SA_B64
+    if (svcJsonRaw || svcJsonB64) {
         try {
-            const cred = JSON.parse(svcJson)
+            let parsed: any = null
+            if (svcJsonRaw) {
+                parsed = JSON.parse(svcJsonRaw)
+            } else {
+                const decoded = Buffer.from(svcJsonB64 as string, 'base64').toString('utf8')
+                parsed = JSON.parse(decoded)
+            }
             admin.initializeApp({
-                credential: admin.credential.cert(cred as any),
+                credential: admin.credential.cert(parsed as any),
                 databaseURL: dbUrl,
             })
-            console.info('[ENGINE] Firebase admin initialized from FIREBASE_SERVICE_ACCOUNT')
+            console.info('[ENGINE] Firebase admin initialized from FIREBASE_SERVICE_ACCOUNT (env)')
         } catch (err) {
-            console.error('[ENGINE] Failed to parse FIREBASE_SERVICE_ACCOUNT, falling back', err)
+            console.error('[ENGINE] Failed to parse FIREBASE_SERVICE_ACCOUNT (env), falling back', err)
             // fall through to next methods
         }
     }
