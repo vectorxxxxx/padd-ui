@@ -1,0 +1,70 @@
+﻿{
+    "success":  true,
+    "data":  {
+                 "coins":  [
+                               {
+                                   "chain":  "sol",
+                                   "address":  "EKdXpxxLkg9dSBJaYweWNigUBcYHAkGXdUPFhZ9rpump",
+                                   "name":  "The PALs",
+                                   "symbol":  "PALs",
+                                   "trans_name":  "",
+                                   "trans_symbol":  "",
+                                   "remark_name":  "",
+                                   "logo":  "https://gmgn.ai/external-res/ce225d566b2025188d6877857ddc2c2f_v2.webp",
+                                   "created_at":  1762971654,
+                                   "price":  "0.00022444732",
+                                   "price_24h":  "",
+                                   "volume_1h":  746491,
+                                   "volume_24h":  0,
+                                   "mcp":  "224447.24750351564",
+                                   "liquidity":  "50525.037152",
+                                   "follow_state":  false,
+                                   "quote_address":  "So11111111111111111111111111111111111111112",
+                                   "hot_level":  3,
+                                   "swaps_5m":  0,
+                                   "swaps_1h":  8999,
+                                   "swaps_6h":  0,
+                                   "swaps_24h":  0,
+                                   "is_show_alert":  false,
+                                   "token_link":  {
+                                                      "address":  "EKdXpxxLkg9dSBJaYweWNigUBcYHAkGXdUPFhZ9rpump",
+                                                      "gmgn":  "https://gmgn.ai/sol/token/EKdXpxxLkg9dSBJaYweWNigUBcYHAkGXdUPFhZ9rpump",
+                                                      "geckoterminal":  "https://www.geckoterminal.com/solana/tokens/EKdXpxxLkg9dSBJaYweWNigUBcYHAkGXdUPFhZ9rpump",
+                                                      "twitter_username":  "https://x.com/alohtrades/status/1988673171244085516",
+                                                      "website":  "https://www.tavus.io/",
+                                                      "telegram":  "",
+                                                      "bitbucket":  "",
+                                                      "discord":  "",
+                                                      "description":  "",
+                                                      "facebook":  "",
+                                                      "github":  "",
+                                                      "instagram":  "",
+                                                      "linkedin":  "",
+                                                      "medium":  "",
+                                                      "reddit":  "",
+                                                      "tiktok":  "",
+                                                      "youtube":  "",
+                                                      "verify_status":  0
+                                                  },
+                                   "dexscr_ad":  0,
+                                   "dexscr_update_link":  1,
+                                   "cto_flag":  1,
+                                   "launchpad":  "pump",
+                                   "launchpad_platform":  "Pump.fun",
+                                   "launchpad_status":  1,
+                                   "exchange":  "",
+                                   "twitter_change_flag":  0,
+                                   "twitter_rename_count":  0,
+                                   "creator":  "xXpRSpAe1ajq4tJP78tS3X1AqNwJVQ4Vvb1Swg4hHQh",
+                                   "progress":  1,
+                                   "is_og":  false,
+                                   "holder_count":  914,
+                                   "offchain":  false,
+                                   "creation_tool":  ""
+                               }
+                           ],
+                 "wallets":  [
+
+                             ]
+             }
+}

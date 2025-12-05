@@ -1,0 +1,597 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-inter-tight: "Inter Tight", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --radius: 0.75rem;
+  --padd-background: 240 29% 5%;
+  --padd-foreground: 0 0% 98%;
+  /* panel/card tokens (H S% L%) updated to match new gray palette */
+  --padd-panel: 260 6% 8%;
+  --padd-panel-foreground: 0 0% 98%;
+  --padd-card: 260 6% 7%;
+  --padd-card-foreground: 0 0% 98%;
+  --padd-muted: 231 14% 54%;
+  --padd-muted-foreground: 228 24% 78%;
+  --padd-border: 258 6% 14%;
+  --padd-input: 234 24% 16%;
+  --padd-ring: 44 86% 58%;
+  /* gold ring for focus/highlight */
+  --padd-primary: 252 96% 67%;
+  /* purple */
+  --padd-primary-foreground: 0 0% 100%;
+  --padd-secondary: 233 23% 13%;
+  --padd-secondary-foreground: 228 30% 96%;
+  --padd-accent: 44 86% 60%;
+  /* gold accent */
+  --padd-accent-foreground: 233 23% 10%;
+  --padd-success: 145 67% 51%;
+  --padd-success-foreground: 120 30% 12%;
+  --padd-danger: 0 100% 68%;
+  --padd-danger-foreground: 0 0% 8%;
+  --padd-chart-grid: 234 24% 16%;
+  --padd-chart-bid: 150 71% 52%;
+  --padd-chart-ask: 0 84% 65%;
+
+  /* New project color theme (provided) */
+  --color-gray-400: oklch(70.7% 0.022 261.325);
+  --color-gray-700: oklch(37.3% 0.034 259.733);
+  --color-gray-800: oklch(27.8% 0.033 256.848);
+  --color-gray-900: oklch(21% 0.034 264.665);
+  --color-black: #0d0f12;
+  --color-white: #FAFAFA;
+
+  /* Map top-level theme tokens to the new color palette */
+  --background: var(--color-black);
+  --foreground: var(--color-white);
+  --card: var(--color-black);
+  --card-foreground: var(--color-white);
+  --popover: var(--color-black);
+  --popover-foreground: var(--color-white);
+  --panel: var(--card);
+  --panel-foreground: var(--card-foreground);
+  --primary: var(--color-white);
+  --primary-foreground: var(--color-black);
+  --secondary: var(--color-gray-800);
+  --secondary-foreground: var(--color-white);
+  --muted: var(--color-gray-400);
+  --muted-foreground: var(--color-white);
+  --accent: var(--padd-accent);
+  --accent-foreground: var(--padd-accent-foreground);
+  --destructive: var(--padd-danger);
+  --destructive-foreground: var(--padd-danger-foreground);
+  --border: var(--color-gray-800);
+  --input: var(--color-gray-800);
+  --ring: var(--padd-ring);
+  --chart-1: 252 96% 67%;
+  --chart-2: 145 67% 51%;
+  --chart-3: 43 90% 73%;
+  --chart-4: 0 100% 68%;
+  --chart-5: 200 82% 72%;
+  /* stroke color (neutral grey) — used for borders, subtle outlines */
+  --padd-stroke: 0 0% 60%;
+  --padd-stroke-opaque: 0 0% 60%;
+  --padd-accent-gold: 44 86% 58%;
+  --padd-highlight-gold: 45 92% 60%;
+  --padd-stroke-rgba: 153, 153, 153;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --padd-background: 222 43% 98%;
+  --padd-foreground: 233 23% 13%;
+  --padd-panel: 222 45% 99%;
+  --padd-panel-foreground: 233 23% 13%;
+  --padd-card: 0 0% 100%;
+  --padd-card-foreground: 233 23% 13%;
+  --padd-muted: 228 12% 47%;
+  --padd-muted-foreground: 0 0% 100%;
+  --padd-border: 228 33% 90%;
+  --padd-input: 228 33% 90%;
+  --padd-ring: 252 96% 58%;
+  --padd-primary: 252 96% 58%;
+  --padd-primary-foreground: 0 0% 100%;
+  --padd-secondary: 222 29% 94%;
+  --padd-secondary-foreground: 233 23% 13%;
+  --padd-accent: 43 90% 60%;
+  --padd-accent-foreground: 233 23% 13%;
+  --padd-success: 145 67% 41%;
+  --padd-success-foreground: 0 0% 100%;
+  --padd-danger: 0 84% 60%;
+  --padd-danger-foreground: 0 0% 100%;
+  --padd-chart-grid: 228 33% 90%;
+  --padd-chart-bid: 145 67% 41%;
+  --padd-chart-ask: 0 84% 58%;
+
+  /* Map top-level theme tokens to the new color palette */
+  --background: var(--color-black);
+  --foreground: var(--color-white);
+  --card: var(--color-black);
+  --card-foreground: var(--color-white);
+  --popover: var(--color-black);
+  --popover-foreground: var(--color-white);
+  --panel: var(--card);
+  --panel-foreground: var(--card-foreground);
+  --primary: var(--color-white);
+  --primary-foreground: var(--color-black);
+  --secondary: var(--color-gray-800);
+  --secondary-foreground: var(--color-white);
+  --muted: var(--color-gray-400);
+  --muted-foreground: var(--color-white);
+  --accent: var(--padd-accent);
+  --accent-foreground: var(--padd-accent-foreground);
+  --destructive: var(--padd-danger);
+  --destructive-foreground: var(--padd-danger-foreground);
+  --border: var(--color-gray-800);
+  --input: var(--color-gray-800);
+  --ring: var(--padd-ring);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  font-family: var(--font-inter-tight);
+  background-color: var(--background);
+  /* subtle radial vignette to match screenshot */
+  background-image: radial-gradient(1200px 600px at 10% 10%, rgba(255, 255, 255, 0.02), transparent 12%),
+    radial-gradient(800px 400px at 90% 90%, rgba(0, 0, 0, 0.12), transparent 18%);
+  color: var(--foreground);
+  min-height: 100vh;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: hsl(var(--accent) / 0.28);
+  color: var(--foreground);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--accent) / 0.35);
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+
+/* Utility: hide scrollbar but keep scrolling (applies to the element with this class) */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.hide-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.hide-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.glass-panel {
+  background: var(--glass-panel, linear-gradient(140deg, rgba(13, 15, 18, 0.92), rgba(13, 15, 18, 0.88)));
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(var(--padd-stroke-rgba), 0.04);
+}
+
+/* Custom padd styling to emulate the screenshot */
+:root {
+  --stroke-inner: rgba(var(--padd-stroke-rgba), 0.12);
+  --stroke-outer: rgba(var(--padd-stroke-rgba), 0.22);
+  --accent-gold: hsl(var(--padd-highlight-gold));
+}
+
+section,
+.section {
+  background: linear-gradient(180deg, rgba(13, 15, 18, 0.85), rgba(13, 15, 18, 0.75));
+  border-radius: calc(var(--radius) + 0.25rem);
+  padding: 0.75rem;
+  border: 1px solid var(--stroke-inner);
+  box-shadow: 0 6px 18px rgba(2, 6, 12, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+.card,
+.panel,
+.box {
+  background: var(--card);
+  color: var(--card-foreground);
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 1px solid var(--stroke-inner);
+  box-shadow: 0 8px 22px rgba(2, 6, 10, 0.6);
+}
+
+.grid-cell,
+.tile,
+.deploy-cell {
+  background: linear-gradient(180deg, rgba(13, 15, 18, 0.5), rgba(13, 15, 18, 0.45));
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(var(--padd-stroke-rgba), 0.16);
+}
+
+/* subtle outer stroke for card groups */
+.stroke-outer {
+  box-shadow: 0 0 0 1px rgba(var(--padd-stroke-rgba), 0.06) inset, 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* selected/highlight state similar to gold outline in screenshot */
+.card.selected,
+.grid-cell.selected,
+.tile.selected {
+  border: 1.6px solid hsl(var(--padd-highlight-gold) / 0.95);
+  box-shadow: 0 6px 20px hsl(var(--padd-highlight-gold) / 0.06), 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* muted labels & small text inside tiles */
+.grid-cell small,
+.tile small {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
+
+/* ensure chat / sidebars are darker */
+.sidebar,
+.chat,
+.left-panel {
+  background: linear-gradient(180deg, rgba(13, 15, 18, 0.95), rgba(13, 15, 18, 0.95));
+  border-right: 1px solid rgba(var(--padd-stroke-rgba), 0.03);
+}
+
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px hsl(var(--accent) / 0.45);
+}
+
+/* Global gold-hover overlay: subtle gold gradient on hover for interactive elements */
+/* Uses --padd-highlight-gold (H S% L%) provided in :root */
+:where(.card, .panel, .grid-cell, .tile, .deploy-cell, .token-row, button, a, .nav-link, .tab, .toast) {
+  position: relative;
+}
+
+:where(.card, .panel, .grid-cell, .tile, .deploy-cell, .token-row, button, a, .nav-link, .tab, .toast)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--padd-highlight-gold) / 0.18) 0%, hsl(var(--padd-highlight-gold) / 0.08) 60%, transparent 95%);
+  opacity: 0;
+  transition: opacity 260ms cubic-bezier(0.2, 0, 0, 1), transform 260ms cubic-bezier(0.2, 0, 0, 1);
+  transform: translateZ(0);
+  mix-blend-mode: screen;
+}
+
+:where(.card:hover, .panel:hover, .grid-cell:hover, .tile:hover, .deploy-cell:hover, .token-row:hover, .token-row:focus-visible, button:hover, a:hover, .nav-link:hover, .tab:hover, .toast:hover)::after {
+  opacity: 1;
+}
+
+/* Active / selected state: stronger gold overlay + subtle pressed transform */
+:where(.card:active, .panel:active, .grid-cell:active, .tile:active, .deploy-cell:active, .token-row:active, button:active, a:active, .nav-link:active, .tab:active, .toast:active,
+  .card.active, .panel.active, .grid-cell.active, .tile.active, .deploy-cell.active, .token-row.active, button.active, a.active, .nav-link.active, .tab.active, .toast.active,
+  :where(.card, .panel, .grid-cell, .tile, .deploy-cell, .token-row, button, a, .nav-link, .tab, .toast)[data-state="active"]) {
+  transform: translateY(0.5px);
+}
+
+:where(.card:active, .panel:active, .grid-cell:active, .tile:active, .deploy-cell:active, .token-row:active, button:active, a:active, .nav-link:active, .tab:active, .toast:active,
+  .card.active, .panel.active, .grid-cell.active, .tile.active, .deploy-cell.active, .token-row.active, button.active, a.active, .nav-link.active, .tab.active, .toast.active,
+  :where(.card, .panel, .grid-cell, .tile, .deploy-cell, .token-row, button, a, .nav-link, .tab, .toast)[data-state="active"])::after {
+  /* stronger, wider gold overlay for active/selected */
+  opacity: 1;
+  background: linear-gradient(90deg, hsl(var(--padd-highlight-gold) / 0.32) 0%, hsl(var(--padd-highlight-gold) / 0.18) 70%, transparent 98%);
+  transition-duration: 120ms;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Ensure top navbar links are always visible when active */
+header nav a {
+  color: var(--muted-foreground);
+  transition: color 160ms ease, box-shadow 160ms ease;
+}
+
+header nav a.text-foreground,
+header nav a[aria-current="page"],
+header nav a.active {
+  color: var(--foreground) !important;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 hsl(var(--padd-highlight-gold) / 0.85);
+}
+
+/* If tailwind opacity utilities produced transparent backgrounds, ensure header has a fallback solid background */
+header {
+  background-color: color-mix(in srgb, var(--background) 90%, transparent);
+}
+
+/* Fallbacks for Tailwind "color / alpha" utilities when the color var isn't an HSL token.
+   Some components use classes like `bg-panel/60` or `bg-primary/20` which rely on
+   Tailwind generating alpha-aware CSS. If Tailwind couldn't produce them because
+   the underlying CSS variable is a hex or non-HSL value, provide runtime fallbacks. */
+
+/* Panel alpha fallbacks (common: 95, 80, 70, 60, 40, 30, 10) */
+.bg-panel\/95 {
+  background-color: color-mix(in srgb, var(--panel) 95%, transparent) !important;
+}
+
+.bg-panel\/80 {
+  background-color: color-mix(in srgb, var(--panel) 80%, transparent) !important;
+}
+
+.bg-panel\/70 {
+  background-color: color-mix(in srgb, var(--panel) 70%, transparent) !important;
+}
+
+.bg-panel\/60 {
+  background-color: color-mix(in srgb, var(--panel) 60%, transparent) !important;
+}
+
+.bg-panel\/40 {
+  background-color: color-mix(in srgb, var(--panel) 40%, transparent) !important;
+}
+
+.bg-panel\/30 {
+  background-color: color-mix(in srgb, var(--panel) 30%, transparent) !important;
+}
+
+.bg-panel\/10 {
+  background-color: color-mix(in srgb, var(--panel) 10%, transparent) !important;
+}
+
+/* Primary alpha fallbacks (used for active/selected pills) */
+.bg-primary\/20 {
+  background-color: color-mix(in srgb, var(--primary) 20%, transparent) !important;
+}
+
+.bg-primary\/15 {
+  background-color: color-mix(in srgb, var(--primary) 15%, transparent) !important;
+}
+
+/* Ensure primary/text tokens resolve to expected colors */
+.text-primary-foreground {
+  color: var(--primary-foreground) !important;
+}
+
+.text-muted-foreground {
+  color: var(--muted-foreground) !important;
+}
+
+/* Gold active text color (use --padd-highlight-gold H S L%) */
+:root {
+  --gold: hsl(var(--padd-highlight-gold));
+}
+
+/* Elements that use bg-primary/* should display gold text when active */
+.bg-primary\/20,
+.bg-primary\/15 {
+  color: var(--gold) !important;
+}
+
+/* Sidebar active link: when the anchor has primary background or is marked active, show gold text and icon */
+aside a.bg-primary\/15,
+aside a.active,
+aside a[aria-current="page"] {
+  color: var(--gold) !important;
+}
+
+aside a.bg-primary\/15 svg,
+aside a.active svg,
+aside a[aria-current="page"] svg {
+  stroke: var(--gold) !important;
+  color: var(--gold) !important;
+}
+
+/* Segmented tabs / small toggles active state */
+.inline-flex button.bg-primary\/20,
+.inline-flex button.bg-primary\/15,
+.inline-flex button[data-state="active"],
+.inline-flex button.active {
+  color: var(--gold) !important;
+}
+
+/* Ensure buttons using text-primary-foreground inside segmented control become gold */
+.inline-flex button.text-primary-foreground {
+  color: var(--gold) !important;
+}
+
+.inline-flex button.text-primary-foreground svg {
+  stroke: var(--gold) !important;
+  color: var(--gold) !important;
+}
+
+/* Generic active/text on elements that use primary styling */
+*.active.text-primary-foreground,
+*.text-primary-foreground[data-state="active"] {
+  color: var(--gold) !important;
+}
+
+/* Pill-style buttons used across the UI (white pill with dark text in screenshot) */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  border: 1px solid rgba(var(--padd-stroke-rgba), 0.06);
+  box-shadow: 0 6px 18px rgba(2, 6, 12, 0.45);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 180ms cubic-bezier(.2, .9, .2, 1), box-shadow 180ms ease, filter 160ms ease, opacity 160ms ease;
+  position: relative;
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(2, 6, 12, 0.55);
+}
+
+.btn-pill:active {
+  transform: translateY(0) scale(0.995);
+  box-shadow: 0 6px 14px rgba(2, 6, 12, 0.5) inset, 0 4px 10px rgba(2, 6, 12, 0.35);
+  opacity: 0.98;
+}
+
+.btn-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.18), 0 8px 26px rgba(2, 6, 12, 0.55);
+}
+
+/* Small variant */
+.btn-pill.sm {
+  padding: 0.28rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Inverse variant (dark pill) */
+.btn-pill.inverse {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  color: var(--foreground);
+  border: 1px solid rgba(var(--padd-stroke-rgba), 0.12);
+}
+
+/* Make the pill show a gold border and stronger sheen on hover/focus */
+.btn-pill {
+  /* ensure border-color transitions are smooth */
+  transition: border-color 160ms ease, transform 180ms cubic-bezier(.2, .9, .2, 1), box-shadow 180ms ease, filter 160ms ease, opacity 160ms ease;
+  border-color: rgba(var(--padd-stroke-rgba), 0.06);
+}
+
+.btn-pill:hover {
+  border-color: hsl(var(--padd-highlight-gold) / 0.98);
+}
+
+.btn-pill:focus-visible {
+  outline: none;
+  border-color: hsl(var(--padd-highlight-gold) / 0.98);
+  box-shadow: 0 0 0 4px hsl(var(--padd-highlight-gold) / 0.12), 0 8px 26px rgba(2, 6, 12, 0.55);
+}
+
+/* Pill-specific overlay to make hover sheen more visible than global overlay */
+.btn-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--padd-highlight-gold) / 0.22) 0%, hsl(var(--padd-highlight-gold) / 0.12) 60%, transparent 95%);
+  opacity: 0;
+  transition: opacity 200ms ease, transform 200ms ease;
+  mix-blend-mode: screen;
+}
+
+.btn-pill:hover::after {
+  opacity: 1;
+}
+
+/* Stronger, high-specificity hover/focus to ensure gold border shows even when other styles conflict */
+.btn-pill:hover,
+.btn-pill:focus-visible {
+  border-color: hsl(var(--padd-highlight-gold) / 0.98) !important;
+  /* outer gold ring to ensure visibility */
+  box-shadow: 0 0 0 1px hsl(var(--padd-highlight-gold) / 0.98), 0 10px 30px rgba(2, 6, 12, 0.55) !important;
+}
+
+/* If other utilities set border-style to none, force it to solid here */
+.btn-pill,
+.btn-pill:hover,
+.btn-pill:focus-visible {
+  border-style: solid !important;
+  border-width: 1px !important;
+}
+
+/* Ticker marquee animation */
+.ticker-wrap {
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
+}
+
+/* Slightly slower on small screens */
+@media (max-width: 640px) {
+  .ticker-track {
+    animation-duration: 36s;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Navbar logo specific overrides: disable global gold overlay and add targeted hover */
+.logo-link {
+  position: relative;
+}
+
+/* Remove the global ::after sheen for the logo link */
+.logo-link::after {
+  display: none !important;
+  content: none !important;
+}
+
+.logo-link img {
+  transition: transform 180ms cubic-bezier(.2, .9, .2, 1);
+  transform-origin: center center;
+}
+
+.logo-link .logo-text {
+  transition: color 160ms ease;
+  color: var(--foreground);
+}
+
+/* Hover: scale the logo slightly and change the text color to gold */
+.logo-link:hover img {
+  transform: scale(1.08);
+}
+
+.logo-link:hover .logo-text {
+  color: var(--gold);
+}

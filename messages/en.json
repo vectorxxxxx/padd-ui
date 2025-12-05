@@ -1,0 +1,42 @@
+{
+  "common": {
+    "brand": "PADD",
+    "tagline": "SOL-collateralized perps built for pros",
+    "launchApp": "Launch App",
+    "viewMarkets": "View Markets",
+    "connect": "Connect Wallet",
+    "disconnect": "Disconnect",
+    "lightTheme": "Light",
+    "darkTheme": "Dark",
+    "compact": "Compact Mode",
+    "comfortable": "Comfortable Mode"
+  },
+  "nav": {
+    "terminal": "Terminal",
+    "markets": "Trenches",
+    "trade": "Trade",
+    "leaderboard": "Leaderboard",
+    "funding": "Funding",
+    "vaults": "Vaults",
+    "portfolio": "Portfolio",
+    "orders": "Orders",
+    "settings": "Settings",
+    "apiKeys": "API Keys",
+    "referral": "Referral",
+    "fees": "Fees",
+    "announcements": "Announcements",
+    "status": "Status",
+    "docs": "Docs"
+  },
+  "landing": {
+    "heroTitle": "Trade SOL-backed perps with institutional speed",
+    "heroSubtitle": "Edge-ready risk engine, per-token vaults, and Jupiter-powered routing on every fill.",
+    "featuresTitle": "Why trade on PADD?",
+    "stats": {
+      "volume": "24h Volume",
+      "oi": "Open Interest",
+      "markets": "Markets Live",
+      "liquidations": "24h Liquidations"
+    }
+  }
+}
