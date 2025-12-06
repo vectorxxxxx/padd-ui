@@ -1,4 +1,5 @@
-import { Ref } from 'firebase-admin/lib/database/reference'
+// Avoid importing internal firebase-admin types which may not be available
+// in this environment; use `any` for the Ref parameter instead.
 
 export function coerceNum(v: any): number {
     if (v == null) return 0
@@ -43,7 +44,7 @@ export function coerceNumNullable(v: any): number | null {
 
 export type UpdateFn = (cur: number, readVal: number) => number | undefined
 
-export async function transactionWithReadGuard(ref: Ref, updateFn: UpdateFn, opts?: { attempts?: number, backoffMs?: number, tag?: string }) {
+export async function transactionWithReadGuard(ref: any, updateFn: UpdateFn, opts?: { attempts?: number, backoffMs?: number, tag?: string }) {
     const attempts = opts?.attempts ?? 6
     const backoffMs = opts?.backoffMs ?? 50
     for (let attempt = 0; attempt < attempts; attempt++) {

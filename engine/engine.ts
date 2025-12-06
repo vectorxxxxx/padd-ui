@@ -353,7 +353,7 @@ export async function closeLong(uid: string, mint: string, posId: string, opts: 
             if (res && res.ok) {
                 const j = await res.json().catch(() => null)
                 const p = (j && j.data && j.data.price) ? Number(j.data.price) : (j && j.price) ? Number(j.price) : null
-                if (Number.isFinite(p) && p > 0) solPrice = p
+                if (p != null && Number.isFinite(p) && p > 0) solPrice = p
             } else {
                 console.error(TAG, 'failed to fetch SOL price from server', { status: res ? res.status : 'no-response' })
             }

@@ -74,7 +74,7 @@ export interface Vault {
   apr: number;
   status: "open" | "guarded" | "paused";
   creator: string;
-  guardRails: GuardRails[];
+  guardRails: (GuardRails | string)[];
 }
 
 export interface GuardRails {

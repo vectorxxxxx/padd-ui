@@ -69,6 +69,15 @@ export function MarketsTable({ data, height = 520 }: MarketsTableProps) {
         size: 100
       },
       {
+        id: "market_cap",
+        header: "Market Cap",
+        cell: ({ row }) => {
+          const m = (row.original as any).market_cap ?? (row.original as any).mcap ?? (row.original as any).usd_market_cap ?? null;
+          return <Number value={m} format="usd" compact />;
+        },
+        size: 140
+      },
+      {
         accessorKey: "change24h",
         header: "24h %",
         cell: ({ row }) => (
@@ -124,7 +133,10 @@ export function MarketsTable({ data, height = 520 }: MarketsTableProps) {
   const table = useReactTable({
     data,
     columns,
-    getCoreRowModel: getCoreRowModel()
+    getCoreRowModel: getCoreRowModel(),
+    initialState: {
+      sorting: [{ id: "market_cap", desc: true }]
+    }
   });
 
   const rows = table.getRowModel().rows;

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 type PriceData = { symbol: string; price: number; change24h: number; timestamp: number };
 
-export default function Footer() {
+export function Footer() {
   const [prices, setPrices] = useState<Record<string, PriceData> | null>(null);
   const prevPricesRef = useRef<Record<string, PriceData> | null>(null);
   const [isStale, setIsStale] = useState<boolean>(false);
@@ -184,4 +184,6 @@ function IconButton({ Icon, href, ariaLabel }: { Icon: any; href: string; ariaLa
     </div>
   );
 }
+
+export default Footer;
 

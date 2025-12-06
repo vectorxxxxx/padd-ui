@@ -2,7 +2,7 @@
 
 import { auth } from "@/src/lib/firebaseClient";
 import { getIdToken } from "firebase/auth";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -183,9 +183,9 @@ export default function CreatePaddPage() {
     // Prefill token when a `?mint=` query param is present. Attempt a GMGN
     // search for the mint so we can display a nice `selected` token (logo,
     // symbol) instead of a raw mint string.
-    const searchParams = useSearchParams();
     useEffect(() => {
-        const mintParam = searchParams?.get?.('mint');
+        const sp = (typeof window !== 'undefined') ? new URLSearchParams(window.location.search) : null;
+        const mintParam = sp ? sp.get('mint') : null;
         if (!mintParam) return;
         const m = decodeURIComponent(mintParam);
         // if already selected or token matches, don't re-run
@@ -215,8 +215,8 @@ export default function CreatePaddPage() {
                 setSuggestLoading(false);
             }
         })();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams]);
+        // run once on mount
+    }, []);
 
     return (
         <div className="max-w-2xl mx-auto py-8 px-4">

@@ -84,14 +84,14 @@ export function distributeFeeProRataSol(totalFeeSol: number, composition: VaultC
 
     if (composition.creator) {
         // allow per-creator keepPct override if present in composition
-        const creatorKeep = (typeof composition.creator.keepPct === 'number') ? composition.creator.keepPct : creatorKeepPct
+        const creatorKeep = (typeof (composition as any).creator?.keepPct === 'number') ? (composition as any).creator.keepPct : creatorKeepPct
         const { ownerKeep, ownerPlatform } = allocateOwner(creatorSol, creatorKeep)
         creatorAcc += ownerKeep
         platformAcc += ownerPlatform
     }
 
     for (const c of composition.contributors || []) {
-        const contribKeep = (typeof c.keepPct === 'number') ? c.keepPct : contributorKeepPct
+        const contribKeep = (typeof (c as any).keepPct === 'number') ? (c as any).keepPct : contributorKeepPct
         const { ownerKeep, ownerPlatform } = allocateOwner(c.sol, contribKeep)
         contributorsAcc.push({ uid: c.uid, sol: ownerKeep })
         platformAcc += ownerPlatform

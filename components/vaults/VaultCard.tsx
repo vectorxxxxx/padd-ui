@@ -164,6 +164,13 @@ export function VaultCard({ vault, isCreator, fluid, percentWidth, percentHeight
           {/* Guard rails (wrap parts so they can stack on narrow cards) */}
           <div className="text-[10px] sm:text-xs text-muted-foreground flex-1 overflow-auto">
             {(vault.guardRails || []).map((rule, i) => {
+              if (typeof rule === 'string') {
+                return (
+                  <div key={i} className="flex flex-wrap gap-2 items-start">
+                    <span className="whitespace-nowrap">• {rule}</span>
+                  </div>
+                );
+              }
               const upper = rule.utilizationUpperPct != null ? `${Math.round(rule.utilizationUpperPct * 100)}%` : "N/A";
               const lower = rule.utilizationLowerPct != null ? `${Math.round(rule.utilizationLowerPct * 100)}%` : "N/A";
               const parts = [`Upper: ${upper}`, `Lower: ${lower}`];

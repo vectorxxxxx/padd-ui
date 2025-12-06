@@ -1,15 +1,17 @@
 "use client";
 
 import { Share2, Star } from "lucide-react";
+import React from "react";
 
-import type { MarketTicker } from "@/lib/types";
 import { Number } from "@/components/common/Number";
 import { Button } from "@/components/ui/button";
 import { formatCountdown } from "@/lib/format";
+import type { MarketTicker } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface MarketHeaderProps {
   ticker?: MarketTicker;
+  children?: React.ReactNode;
 }
 
 const fields: Array<{ label: string; key: keyof MarketTicker; format?: "usd" | "percent" }> = [
@@ -63,6 +65,8 @@ export function MarketHeader({ ticker }: MarketHeaderProps) {
           </Button>
         </div>
       </div>
+      {/** Optional area to render a chart inside the header (e.g. compact view) */}
+      {children ? <div className="mt-4">{children}</div> : null}
     </div>
   );
 }

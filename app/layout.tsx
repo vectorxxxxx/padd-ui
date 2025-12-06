@@ -4,7 +4,7 @@ import { Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "@/app/globals.css";
-import Footer from "@/components/layout/Footer";
+import ConditionalFooter from "@/components/layout/ConditionalFooter";
 import { Toaster } from "@/components/ui/toaster";
 import { defaultLocale, getMessages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
               <WalletProvider>
                 {children}
                 <Toaster />
-                <Footer />
+                <ConditionalFooter />
               </WalletProvider>
             </QueryProvider>
           </ThemeProvider>

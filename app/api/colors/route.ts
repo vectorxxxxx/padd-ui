@@ -74,13 +74,28 @@ export async function GET(req: Request) {
     const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
     // helper: fetch with retries + simple backoff
+    const DEFAULT_FETCH_HEADERS = {
+        // use a browser-like User-Agent to reduce hosts rejecting non-browser clients
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
+        'Accept': 'image/*,*/*;q=0.8'
+    } as Record<string, string>;
+
     async function fetchWithRetries(u: string, opts: RequestInit = {}, retries = 2, delay = 300) {
         let attempt = 0;
         let lastErr: any = null;
         while (attempt <= retries) {
             try {
-                const r = await fetch(u, opts);
+                // merge headers so callers can override
+                const headers = Object.assign({}, DEFAULT_FETCH_HEADERS, (opts && (opts as any).headers) || {});
+                const r = await fetch(u, Object.assign({}, opts, { headers }));
                 if (r.ok) return r;
+                // log non-ok response for easier debugging in production
+                try {
+                    const ct = r.headers.get('content-type') || '<no-content-type>';
+                    console.warn(`[colors] fetch non-ok ${r.status} for ${u} content-type=${ct}`);
+                } catch (e) {
+                    // ignore header read errors
+                }
                 lastErr = new Error(`status:${r.status}`);
             } catch (e) {
                 lastErr = e;

@@ -1,6 +1,6 @@
-import { Reference } from 'firebase-admin/lib/database'
-
-export async function runTransactionWithRetries(ref: Reference, updateFn: (current: any) => any, retries = 5, delayMs = 50) {
+// Avoid importing internal firebase-admin types which may be unavailable in this
+// environment; accept `ref` as `any` instead.
+export async function runTransactionWithRetries(ref: any, updateFn: (current: any) => any, retries = 5, delayMs = 50) {
     let lastResult: any = null
     for (let attempt = 0; attempt < retries; attempt++) {
         try {

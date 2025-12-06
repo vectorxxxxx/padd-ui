@@ -217,6 +217,11 @@ export function OrderForm({ symbol, disabled, prefillSize, collateralSymbol, cap
             // ignore pre-check errors and proceed
           }
 
+          if (!auth.currentUser) {
+            setIsProcessing(false);
+            toast({ title: 'Not signed in', description: 'Sign in to continue', variant: 'destructive' });
+            return;
+          }
           const idToken = await getIdToken(auth.currentUser);
           // Build a fuller payload from current UI state so backend can persist exactly
           // what the frontend used for its calculations.
@@ -314,8 +319,8 @@ export function OrderForm({ symbol, disabled, prefillSize, collateralSymbol, cap
     }
 
     // Short orders are not implemented yet
-    toast({ title: `${side === "long" ? "Long" : "Short"} order queued`, description: `${symbol} - ${orderType.toUpperCase()} - ${data.size} contracts` });
-    try { sonnerToast.success(`${side === "long" ? "Long" : "Short"} order queued`, { description: `${symbol} - ${orderType.toUpperCase()} - ${data.size} contracts` }); } catch { }
+    toast({ title: `Short order queued`, description: `${symbol} - ${orderType.toUpperCase()} - ${data.size} contracts` });
+    try { sonnerToast.success(`Short order queued`, { description: `${symbol} - ${orderType.toUpperCase()} - ${data.size} contracts` }); } catch { }
   };
 
   useEffect(() => {

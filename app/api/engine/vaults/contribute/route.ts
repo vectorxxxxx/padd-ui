@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import * as engine from '../../../../engine/engine'
-import { verifyIdToken } from '../../../../lib/firebaseAdmin'
+import * as engine from '../../../../../engine/engine'
+import { verifyIdToken } from '../../../../../lib/firebaseAdmin'
 
 export async function POST(req: Request) {
     try {

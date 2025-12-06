@@ -27,12 +27,12 @@ import {
   signInWithEmailAndPassword,
   type User,
 } from "firebase/auth";
-import { Lock, Wallet } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import BalanceButton from './BalanceButton';
 
-export function WalletButton() {
+export function WalletButton({ initialOpen }: { initialOpen?: boolean } = {}) {
   const [username, setUsername] = useState("");
   const [profileName, setProfileName] = useState("");
   const [user, setUser] = useState<User | null>(null);
@@ -41,7 +41,7 @@ export function WalletButton() {
   const [isSignup, setIsSignup] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<boolean>(initialOpen ?? false);
   const router = useRouter();
 
   useEffect(() => {
@@ -108,8 +108,8 @@ export function WalletButton() {
   const handleLogout = async () => {
     try {
       await fbSignOut(auth);
-      // reload to clear app state
-      window.location.reload();
+      // navigate to landing page after sign out
+      router.push('/');
     } catch (err) {
       console.error("Sign out error", err);
     }
@@ -144,10 +144,6 @@ export function WalletButton() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Wallet className="h-4 w-4" />
-            {/* Hide numeric balance when not signed in */}
-          </div>
           <Button variant="default" className="gap-2 font-medium">
             <Lock className="h-4 w-4" />
             Login

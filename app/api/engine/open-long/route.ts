@@ -101,14 +101,14 @@ export async function POST(req: Request) {
             const snap = await balanceRef.get()
             const raw = snap.exists() ? snap.val() : null
             lastBalanceSeen = raw
-            const parsed = (typeof raw === 'string') ? parseFloat(raw) : (typeof raw === 'number' ? raw : null)
+            const parsedBalance = (typeof raw === 'string') ? parseFloat(raw) : (typeof raw === 'number' ? raw : null)
 
-            console.info('[API][ENGINE][OPEN_LONG] reserve attempt read', { attempt, uid: decoded.uid, raw, parsed, deduct })
+            console.info('[API][ENGINE][OPEN_LONG] reserve attempt read', { attempt, uid: decoded.uid, raw, parsed: parsedBalance, deduct })
 
-            if (!Number.isFinite(parsed) || parsed < deduct) {
+            if (parsedBalance == null || !Number.isFinite(parsedBalance) || parsedBalance < deduct) {
                 // insufficient funds
-                console.info('[API][ENGINE][OPEN_LONG] reserve aborted, currentBalance after abort', { uid: decoded.uid, currentBalance: parsed })
-                return NextResponse.json({ error: 'insufficient_balance', message: 'Insufficient balance', currentBalance: parsed }, { status: 400 })
+                console.info('[API][ENGINE][OPEN_LONG] reserve aborted, currentBalance after abort', { uid: decoded.uid, currentBalance: parsedBalance })
+                return NextResponse.json({ error: 'insufficient_balance', message: 'Insufficient balance', currentBalance: parsedBalance }, { status: 400 })
             }
 
             // attempt transaction that deducts based on the callback's current value
@@ -136,14 +136,14 @@ export async function POST(req: Request) {
                 // use that as a guarded fallback. This addresses cases where callbacks receive
                 // non-primitive `current` (null) even though a prior read returned a numeric value.
                 let usedFallback = false
-                if ((cur === null || !Number.isFinite(cur)) && Number.isFinite(parsed)) {
-                    cur = parsed
+                if ((cur === null || !Number.isFinite(cur)) && Number.isFinite(parsedBalance)) {
+                    cur = parsedBalance
                     usedFallback = true
                 }
 
                 try { if (usedFallback) console.info('[API][ENGINE][OPEN_LONG] tx.callback using read-fallback', { attempt, uid: decoded.uid, fallbackVal: cur }) } catch (e) { }
 
-                if (!Number.isFinite(cur) || cur < deduct) return undefined
+                if (cur == null || !Number.isFinite(cur) || cur < deduct) return undefined
                 return cur - deduct
             }, undefined, false)
 
@@ -170,7 +170,7 @@ export async function POST(req: Request) {
 
         // Balance reserved; call engine to open position. If engine fails, refund the user.
         try {
-            const res = await engine.openLong(decoded.uid, validated.mint, validated.collateralSol, validated.leverageBps, { entryPriceUsd: entryPriceUsd != null ? Number(entryPriceUsd) : undefined, solPriceUsd: solPriceUsd != null ? Number(solPriceUsd) : undefined, rawFrontend: rawBody })
+            const res: any = await engine.openLong(decoded.uid, validated.mint, validated.collateralSol, validated.leverageBps, { entryPriceUsd: entryPriceUsd != null ? Number(entryPriceUsd) : undefined, solPriceUsd: solPriceUsd != null ? Number(solPriceUsd) : undefined, rawFrontend: rawBody })
             if (!res.ok) {
                 // attempt refund using shared CAS helper
                 try {

@@ -1,6 +1,6 @@
 "use client";
 
-import { TVChart } from "@/components/trading/TVChart";
+import { Chart } from "@/components/trading/chart";
 import { Button } from '@/components/ui/button';
 import { VaultCard } from "@/components/vaults/VaultCard";
 import { useImageColors } from '@/hooks/useImageColors';
@@ -13,7 +13,10 @@ import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from "react";
 
 interface TokenPageProps {
-    params: Promise<{ mint: string }> | { mint: string };
+    // Relaxed to `any` to avoid Next's PageProps constraint mismatch
+    // (quick workaround so build can complete). If you prefer, replace
+    // with the exact shape required by your Next.js version.
+    params: any;
 }
 
 // Small helpers for image src and compact USD formatting (kept local to avoid cross-file imports)
@@ -39,7 +42,7 @@ function formatCompactUSD(n?: number | null) {
             maximumFractionDigits: 1,
         }).format(n);
         return s.replace(/K/g, 'k').replace(/M/g, 'm').replace(/B/g, 'b');
-    } catch {
+    } catch (e) {
         return String(n);
     }
 }
@@ -143,7 +146,7 @@ function isUsableName(name?: string | null, mint?: string) {
             const q = mint.slice(-4);
             if (p && s.toLowerCase().includes(p.toLowerCase())) return false;
             if (q && s.toLowerCase().includes(q.toLowerCase())) return false;
-        } catch {
+        } catch (e) {
             // ignore
         }
     }
@@ -306,7 +309,7 @@ export default function TokenPage({ params }: TokenPageProps) {
 
                 // trades mapping -> robustly extract `history`
                 if (tradesRes) {
-                    try { console.debug && console.debug('[token page] tradesRes', tradesRes); } catch { }
+                    try { console.debug && console.debug('[token page] tradesRes', tradesRes); } catch (e) { }
 
                     const extractHistory = (r: any): any[] => {
                         if (!r) return [];
@@ -328,7 +331,7 @@ export default function TokenPage({ params }: TokenPageProps) {
                     };
 
                     const items = extractHistory(tradesRes.data ?? tradesRes);
-                    try { console.debug && console.debug('[token page] extracted trades count', items.length); } catch { }
+                    try { console.debug && console.debug('[token page] extracted trades count', items.length); } catch (e) { }
 
                     const mapped = items.map((it: any) => ({
                         id: it.id ?? it.tx_hash ?? `${it.timestamp}-${Math.random()}`,
@@ -393,7 +396,7 @@ export default function TokenPage({ params }: TokenPageProps) {
 
         return () => {
             mounted = false;
-            try { controller.abort(); } catch { }
+            try { controller.abort(); } catch (e) { }
             if (pollTimer) clearInterval(pollTimer);
         };
 
@@ -413,11 +416,11 @@ export default function TokenPage({ params }: TokenPageProps) {
                 if (!mounted) return;
                 const obj = snap.val() || {};
                 const list = Object.keys(obj).map((k) => ({ id: String(k), ...(obj as any)[k] }));
-                try { console.debug && console.debug('[token page] vaults total (realtime)', list.length, list.slice(0, 3)); } catch { }
+                try { console.debug && console.debug('[token page] vaults total (realtime)', list.length, list.slice(0, 3)); } catch (e) { }
                 const filtered = list.filter((v: any) => {
-                    try { return v && String(v.id).toLowerCase() === mintLower; } catch { return false; }
+                    try { return v && String(v.id).toLowerCase() === mintLower; } catch (e) { return false; }
                 });
-                try { console.debug && console.debug('[token page] vaults filtered (realtime)', filtered.length, filtered.map((x: any) => x.id).slice(0, 5)); } catch { }
+                try { console.debug && console.debug('[token page] vaults filtered (realtime)', filtered.length, filtered.map((x: any) => x.id).slice(0, 5)); } catch (e) { }
                 setVaultsForToken(filtered);
             };
 
@@ -425,7 +428,7 @@ export default function TokenPage({ params }: TokenPageProps) {
 
             return () => {
                 mounted = false;
-                try { off(vaultsRef); } catch { }
+                try { off(vaultsRef); } catch (e) { }
             };
         } catch (err) {
             // if realtime subscription fails, fall back to empty list
@@ -472,6 +475,8 @@ export default function TokenPage({ params }: TokenPageProps) {
                                     <div className="text-xs text-muted-foreground">MC</div>
                                 </div>
                             </div>
+
+                            {/* Chart: moved to header sibling (rendered below header row) */}
                         </div>
                     </div>
 
@@ -482,7 +487,7 @@ export default function TokenPage({ params }: TokenPageProps) {
                             onClick={async () => {
                                 try {
                                     await navigator.clipboard.writeText(mint);
-                                } catch {
+                                } catch (e) {
                                     // ignore
                                 }
                             }}
@@ -494,8 +499,20 @@ export default function TokenPage({ params }: TokenPageProps) {
                     </div>
                 </div>
 
-                <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
-                    {/* Trades card (styled identical to Chart card) */}
+                {/* Chart rendered inside header but outside token details block */}
+                {coin ? (
+                    <div className="mt-4 w-full">
+                        <Chart mint={mint} symbol={(coin.symbol ?? mint).toUpperCase()} height={420} marketCap={coin?.market_cap ?? coin?.mcap ?? coin?.usd_market_cap ?? null} />
+                    </div>
+                ) : (
+                    <div className="mt-4">Loading chart…</div>
+                )}
+            </div>
+
+            {/* Transactions and holders: activity panel */}
+            <div className="rounded-2xl border border-border/60 bg-panel/60 p-4 w-full">
+                <div className="mt-2 grid gap-6 grid-cols-1 md:grid-cols-2">
+                    {/* Trades card (left) */}
                     <div className="rounded-2xl border border-border/60 bg-panel/60 p-4 w-full flex flex-col" style={{ aspectRatio: '1 / 1' }}>
                         <div className="flex items-center justify-between px-3 py-1">
                             <p className="text-sm font-semibold text-muted-foreground">Trades</p>
@@ -508,43 +525,22 @@ export default function TokenPage({ params }: TokenPageProps) {
                                         <div className="p-3 text-sm text-muted-foreground">No trades available.</div>
                                     ) : (
                                         trades.map((t: any) => {
-                                            // Normalize side/event values to support various backend shapes
                                             const rawSide = (t.event ?? t.type ?? t.side ?? '') || '';
                                             const side = String(rawSide).toLowerCase();
                                             const isBuy = side === 'buy' || side === 'bid' || side === 'b';
                                             const isSell = side === 'sell' || side === 'ask' || side === 'a' || side === 's';
-
-                                            // Debug: surface runtime values for diagnosis
-                                            try { console.debug && console.debug('[token page] trade side', { id: t.id, rawSide, side, tEvent: t.event }); } catch { }
-
-                                            // Use project theme colors (success/destructive) for reliable coloring
-                                            // Use stronger opacity so the row color is visible against the panel background
                                             const bgClass = isBuy ? 'bg-success/20 hover:bg-success/30' : isSell ? 'bg-destructive/20 hover:bg-destructive/30' : '';
                                             return (
-                                                // grid with a fixed left column for the timestamp and a flexible right
-                                                // column for the numbers so values align neatly to the right.
                                                 <div key={t.id} className={`grid items-center px-2 py-2 text-sm ${bgClass}`} style={{ gridTemplateColumns: '48px minmax(72px, auto) minmax(0, 1fr) 28px' }}>
                                                     <div className="text-[11px] leading-tight text-muted-foreground text-left pr-1 whitespace-nowrap">{formatRelativeShort(t.timestamp)}</div>
-
-                                                    {/* Amount column: fixed-ish width so dollar amounts align */}
                                                     <div className={`text-xs font-semibold text-left pr-2 whitespace-nowrap min-w-[72px] ${isBuy ? 'text-success' : isSell ? 'text-destructive' : ''}`}>{formatDollarSuffix(Number(t.amount_usd ?? 0))}</div>
-
-                                                    {/* Quote/base column: flexible, truncates if needed + visible BUY/SELL badge */}
                                                     <div className="text-xs text-muted-foreground truncate flex items-center gap-2">
                                                         <div className="truncate">{formatSuffix(t.quote_amount)} • {formatSuffix(t.base_amount, 1)}</div>
                                                         <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${isBuy ? 'bg-success/20 text-success' : isSell ? 'bg-destructive/20 text-destructive' : 'bg-muted/10 text-muted-foreground'}`}>{isBuy ? 'BUY' : isSell ? 'SELL' : '—'}</span>
                                                     </div>
-
-                                                    {/* Icon column */}
                                                     <div className="flex items-center justify-center">
                                                         {(t.tx_hash || t.id) && (
-                                                            <a
-                                                                href={`https://solscan.io/tx/${t.tx_hash ?? t.id}`}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="text-muted-foreground hover:text-foreground"
-                                                                title="Open on Solscan"
-                                                            >
+                                                            <a href={`https://solscan.io/tx/${t.tx_hash ?? t.id}`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground" title="Open on Solscan">
                                                                 <ExternalLink className="h-4 w-4" />
                                                             </a>
                                                         )}
@@ -558,25 +554,7 @@ export default function TokenPage({ params }: TokenPageProps) {
                         </div>
                     </div>
 
-                    {/* Chart card */}
-                    <div className="rounded-2xl border border-border/60 bg-panel/60 p-4 w-full flex flex-col" style={{ aspectRatio: '1 / 1' }}>
-                        <div className="flex items-center justify-between px-3 py-1">
-                            <p className="text-sm font-semibold text-muted-foreground">Chart</p>
-                        </div>
-                        <div className="mt-2 flex-1 min-h-0">
-                            {coin ? (
-                                <div className="h-full border border-border/60 bg-panel/60 overflow-y-auto">
-                                    <div className="h-full">
-                                        <TVChart symbol={(coin.symbol ?? mint).toUpperCase()} />
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="h-full border border-border/60 bg-panel/60 p-0 text-sm text-muted-foreground">Loading chart…</div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Holders card (styled identical to Chart card) */}
+                    {/* Holders card (right) */}
                     <div className="rounded-2xl border border-border/60 bg-panel/60 p-4 w-full flex flex-col" style={{ aspectRatio: '1 / 1' }}>
                         <div className="flex items-center justify-between px-3 py-1">
                             <p className="text-sm font-semibold text-muted-foreground">Top 20 holders</p>
@@ -602,13 +580,7 @@ export default function TokenPage({ params }: TokenPageProps) {
                                                     <div className="text-xs font-medium text-right">{formatSuffix(h.amount_cur)}</div>
                                                     <div className="flex items-center justify-center">
                                                         {(h.account_address || h.address) && (
-                                                            <a
-                                                                href={`https://solscan.io/account/${h.account_address ?? h.address}`}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                                className="text-muted-foreground hover:text-foreground"
-                                                                title="Open holder on Solscan"
-                                                            >
+                                                            <a href={`https://solscan.io/account/${h.account_address ?? h.address}`} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground" title="Open holder on Solscan">
                                                                 <ExternalLink className="h-4 w-4" />
                                                             </a>
                                                         )}
@@ -623,6 +595,8 @@ export default function TokenPage({ params }: TokenPageProps) {
                     </div>
                 </div>
             </div>
+
+            {/* chart moved into header above */}
 
             {/* Available markets panel */}
             <div className="rounded-2xl border border-border/60 bg-panel/60 p-4 w-full flex flex-col" style={{ height: '50vh' }}>
